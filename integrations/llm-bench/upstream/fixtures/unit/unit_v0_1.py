@@ -70,7 +70,10 @@ def payload_sha256(payload: dict) -> str:
 def judge(payload: dict) -> tuple[str, str | None]:
     """Judge one row; returns (verdict, reason_code). verdict in {pass, fail, unknown}."""
     field = payload.get("field")
-    allowed = ALLOWED_UNITS.get(field, set())
+    if field not in ALLOWED_UNITS:
+        # field outside the registered whitelist: not red, not green
+        return "unknown", "UNKNOWN_FIELD"
+    allowed = ALLOWED_UNITS[field]
     unit = payload.get("unit")
     if unit is None or unit == "":
         # missing unit: neither red nor green -> UNKNOWN, out of the denominator
