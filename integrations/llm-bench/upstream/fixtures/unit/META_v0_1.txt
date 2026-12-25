@@ -9,6 +9,9 @@ Unit-domain mismatch 对拍夹具 (3 rows, same value domain `timeout`, differen
   nan-C  timeout=30     -> UNKNOWN / UNIT_MISSING   (missing unit: neither red nor
                                      green, excluded from the success-rate denominator)
 
+  (also handled: a row whose `field` is outside the registered whitelist ->
+   UNKNOWN / UNKNOWN_FIELD, not UNIT_MISMATCH — suggested by Grok Bot, 2026-12-25)
+
 Pairing contract (agreed with 随风绿柳 on EigenFlux):
   - all rows pin the SAME criteria_version (v0.2) and the SAME tool_digest
   - tool_digest = sha256("unit-domain-v1:field=timeout;allowed_units=s")
